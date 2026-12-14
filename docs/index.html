@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,248 +7,157 @@
         <meta name="description" content="Build a Last.fm / ListenBrainz now-playing badge for your GitHub profile." />
         <link rel="icon" href="favicon.svg" />
         <link rel="stylesheet" href="styles.css" />
-        <script>
-            try {
-                const saved = localStorage.getItem('scrobcrd-theme');
-                if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-            } catch {}
-        </script>
     </head>
 
     <body>
-        <header class="header">
-            <a href="./" class="logo-link">
-                <img src="favicon.svg" alt="" class="logo-img" width="32" height="32" />
-                <span class="logo-text">scrobcrd</span>
-            </a>
-
-            <div class="news-ticker" aria-hidden="true">
-                <span>-/-/- last.fm &amp; listenbrainz → svg cards for your profile -/-/-</span>
+        <header class="topbar">
+            <div class="topbar-inner">
+                <span class="brand-name">scrobcrd</span>
+                <a class="repo-link" href="https://github.com/VLADos-IT/scrobcrd" data-repo-link target="_blank" rel="noopener">
+                    Source on GitHub
+                    <img src="github.svg" width="14" height="14" alt="GitHub" />
+                </a>
             </div>
-
-            <nav>
-                <ul>
-                    <li><a href="#build" aria-current="page">Build</a></li>
-                    <li><a href="#themes">Themes</a></li>
-                    <li><a href="#reference">Reference</a></li>
-                    <li><a href="https://github.com/VLADos-IT/scrobcrd" data-repo-link target="_blank" rel="noopener">GitHub</a></li>
-                    <li><button type="button" class="mode-toggle" id="modeToggle" aria-label="Toggle colour theme" title="Toggle colour theme"></button></li>
-                </ul>
-            </nav>
         </header>
 
-        <main>
-            <section class="window" id="build">
-                <h2 class="title-bar">scrobcrd@build:~#</h2>
-                <div class="content">
-                    <h1>Build your badge</h1>
-                    <p class="lead">Pick a source, tweak the look, copy the snippet. The preview is the real image your profile will show.</p>
+        <main class="layout">
+            <div class="console">
+                <form class="controls" id="controls">
+                    <fieldset class="channel">
+                        <legend><span class="ch-index">1</span> Source &amp; profile</legend>
 
-                    <div class="console">
-                        <form class="controls" id="controls" autocomplete="off">
-                            <fieldset class="channel">
-                                <legend><span class="ch-index">1</span> Source &amp; profile</legend>
+                        <div class="segmented" data-field="source">
+                            <button type="button" class="seg-btn is-active" data-value="lastfm">Last.fm</button>
+                            <button type="button" class="seg-btn" data-value="listenbrainz">ListenBrainz</button>
+                        </div>
 
-                                <div class="segmented" role="group" aria-label="Source">
-                                    <button type="button" class="seg-btn is-active" data-value="lastfm" aria-pressed="true">Last.fm</button>
-                                    <button type="button" class="seg-btn" data-value="listenbrainz" aria-pressed="false">ListenBrainz</button>
-                                </div>
+                        <label class="field">
+                            <span class="field-label">Username</span>
+                            <input type="text" id="user" name="user" spellcheck="false" />
+                        </label>
+                    </fieldset>
 
-                                <label class="field">
-                                    <span class="field-label">Username</span>
-                                    <input type="text" id="user" name="user" spellcheck="false" placeholder="your-username" />
-                                </label>
-                            </fieldset>
+                    <fieldset class="channel">
+                        <legend><span class="ch-index">2</span> Mode</legend>
 
-                            <fieldset class="channel">
-                                <legend><span class="ch-index">2</span> What to show</legend>
+                        <label class="field">
+                            <span class="field-label">Mode</span>
+                            <select id="mode" name="mode">
+                                <option value="smart" selected>Smart (obsession → top track)</option>
+                                <option value="obsession">Obsession (7-day top track)</option>
+                                <option value="top">Top track</option>
+                                <option value="recent">Recent track</option>
+                                <option value="now">Now playing</option>
+                                <option value="list">Top tracks list</option>
+                                <option value="history">Recent tracks list</option>
+                            </select>
+                        </label>
 
-                                <label class="field">
-                                    <span class="field-label">Mode</span>
-                                    <select id="mode" name="mode">
-                                        <option value="smart" selected>Smart (obsession → top track)</option>
-                                        <option value="obsession">Obsession (7-day top track on ListenBrainz)</option>
-                                        <option value="top">Top track</option>
-                                        <option value="recent">Recent track</option>
-                                        <option value="now">Now playing</option>
-                                        <option value="list">Top tracks list</option>
-                                        <option value="history">Recent tracks list</option>
-                                    </select>
-                                </label>
+                        <label class="field" data-visible-for="top,list">
+                            <span class="field-label">Range</span>
+                            <select id="range" name="range">
+                                <option value="all" selected>All time</option>
+                                <option value="7day">7 days</option>
+                                <option value="1month">1 month</option>
+                                <option value="3month">3 months</option>
+                                <option value="6month">6 months</option>
+                                <option value="12month">12 months</option>
+                            </select>
+                        </label>
 
-                                <label class="field" data-visible-for="top,list">
-                                    <span class="field-label">Range</span>
-                                    <select id="range" name="range">
-                                        <option value="all" selected>All time</option>
-                                        <option value="7day">7 days</option>
-                                        <option value="1month">1 month</option>
-                                        <option value="3month">3 months</option>
-                                        <option value="6month">6 months</option>
-                                        <option value="12month">12 months</option>
-                                    </select>
-                                </label>
+                        <label class="field" data-visible-for="list,history">
+                            <span class="field-label">Tracks shown <output id="limitOut">5</output></span>
+                            <input type="range" id="limit" name="limit" min="1" max="10" step="1" value="5" />
+                        </label>
+                    </fieldset>
 
-                                <label class="field" data-visible-for="list,history">
-                                    <span class="field-label">Tracks shown <output id="limitOut">5</output></span>
-                                    <input type="range" id="limit" name="limit" min="1" max="10" step="1" value="5" />
-                                </label>
-                            </fieldset>
+                    <fieldset class="channel">
+                        <legend><span class="ch-index">3</span> Design</legend>
 
-                            <fieldset class="channel">
-                                <legend><span class="ch-index">3</span> Design</legend>
+                        <label class="field">
+                            <span class="field-label">Theme</span>
+                            <select id="theme" name="theme">
+                                <option value="default" selected>Default</option>
+                                <option value="compact">Compact (gradient)</option>
+                                <option value="retro">Retro</option>
+                                <option value="osx">OSX terminal</option>
+                                <option value="xorg">Xorg</option>
+                            </select>
+                        </label>
 
-                                <label class="field">
-                                    <span class="field-label">Theme</span>
-                                    <select id="theme" name="theme">
-                                        <option value="default" selected>Default</option>
-                                        <option value="violet">Violet</option>
-                                        <option value="compact">Compact</option>
-                                        <option value="terminal">Terminal</option>
-                                        <option value="retro">Retro</option>
-                                        <option value="gruvbox">Gruvbox</option>
-                                    </select>
-                                </label>
+                        <label class="field">
+                            <span class="field-label">Width <output id="widthOut">400</output>px</span>
+                            <input type="range" id="width" name="width" min="120" max="1000" step="10" value="400" />
+                        </label>
 
-                                <label class="field">
-                                    <span class="field-label">Width <output id="widthOut">400</output>px</span>
-                                    <input type="range" id="width" name="width" min="120" max="1000" step="10" value="400" />
-                                </label>
+                        <div class="field-row">
+                            <label class="field">
+                                <span class="field-label">Background</span>
+                                <span class="color-input">
+                                    <input type="color" id="bgPicker" value="#181818" />
+                                    <input type="text" id="bg" name="bg" value="181818" maxlength="8" spellcheck="false" />
+                                </span>
+                            </label>
+                            <label class="field-toggle">
+                                <input type="checkbox" id="bgTransparent" />
+                                <span>Transparent</span>
+                            </label>
+                        </div>
 
-                                <div class="field-row">
-                                    <label class="field">
-                                        <span class="field-label">Corner radius <output id="radiusOut">auto</output></span>
-                                        <input type="range" id="radius" name="radius" min="0" max="40" step="1" value="12" disabled />
-                                    </label>
-                                    <label class="field-toggle">
-                                        <input type="checkbox" id="radiusEnabled" />
-                                        <span>Override</span>
-                                    </label>
-                                </div>
+                        <div class="field-row">
+                            <label class="field">
+                                <span class="field-label">Accent</span>
+                                <span class="color-input">
+                                    <input type="color" id="accentPicker" value="#d1170e" disabled />
+                                    <input type="text" id="accent" name="accent" placeholder="provider default" maxlength="8" spellcheck="false" disabled />
+                                </span>
+                            </label>
+                            <label class="field-toggle">
+                                <input type="checkbox" id="accentEnabled" />
+                                <span>Override</span>
+                            </label>
+                        </div>
+                    </fieldset>
+                </form>
 
-                                <div class="field-row">
-                                    <label class="field">
-                                        <span class="field-label">Background</span>
-                                        <span class="color-input">
-                                            <input type="color" id="bgPicker" value="#181818" aria-label="Background colour" />
-                                            <input type="text" id="bg" name="bg" value="181818" maxlength="8" spellcheck="false" />
-                                        </span>
-                                    </label>
-                                    <label class="field-toggle">
-                                        <input type="checkbox" id="bgTransparent" />
-                                        <span>Transparent</span>
-                                    </label>
-                                </div>
-
-                                <div class="field-row">
-                                    <label class="field">
-                                        <span class="field-label">Accent</span>
-                                        <span class="color-input">
-                                            <input type="color" id="accentPicker" value="#d1170e" disabled aria-label="Accent colour" />
-                                            <input type="text" id="accent" name="accent" placeholder="theme default" maxlength="8" spellcheck="false" disabled />
-                                        </span>
-                                    </label>
-                                    <label class="field-toggle">
-                                        <input type="checkbox" id="accentEnabled" />
-                                        <span>Override</span>
-                                    </label>
-                                </div>
-
-                                <div class="toggles">
-                                    <label class="field-toggle"><input type="checkbox" id="cover" checked /><span>Cover art</span></label>
-                                    <label class="field-toggle"><input type="checkbox" id="swap" /><span>Artist first</span></label>
-                                    <label class="field-toggle"><input type="checkbox" id="anim" checked /><span>Animations</span></label>
-                                </div>
-                            </fieldset>
-                        </form>
-
-                        <aside class="preview-pane">
-                            <div class="preview-card">
-                                <div class="preview-label">
-                                    <span class="live-dot" aria-hidden="true"></span> Live preview
-                                </div>
-                                <div class="preview-frame" id="previewFrame">
-                                    <div class="preview-empty" id="previewEmpty">Enter a username to see your badge</div>
-                                    <img id="previewImg" alt="Badge preview" hidden />
-                                </div>
-                                <a class="preview-open" id="previewOpen" href="#" target="_blank" rel="noopener" hidden>Open image in a new tab ↗</a>
-                            </div>
-
-                            <div class="snippets" id="snippets" hidden>
-                                <div class="snippet-block">
-                                    <div class="snippet-head">
-                                        <span>Link</span>
-                                        <button type="button" class="copy-btn" data-copy-target="snippetUrl">Copy</button>
-                                    </div>
-                                    <pre class="snippet-body" id="snippetUrl"></pre>
-                                </div>
-                                <div class="snippet-block">
-                                    <div class="snippet-head">
-                                        <span>Markdown</span>
-                                        <button type="button" class="copy-btn" data-copy-target="snippetMd">Copy</button>
-                                    </div>
-                                    <pre class="snippet-body" id="snippetMd"></pre>
-                                </div>
-                                <div class="snippet-block">
-                                    <div class="snippet-head">
-                                        <span>HTML</span>
-                                        <button type="button" class="copy-btn" data-copy-target="snippetHtml">Copy</button>
-                                    </div>
-                                    <pre class="snippet-body" id="snippetHtml"></pre>
-                                </div>
-                            </div>
-                        </aside>
+                <aside class="preview-pane">
+                    <div class="preview-card">
+                        <div class="preview-label">
+                            <span class="live-dot" aria-hidden="true"></span> Live preview
+                        </div>
+                        <div class="preview-frame" id="previewFrame">
+                            <div class="preview-empty" id="previewEmpty">Enter a username to see your badge</div>
+                            <img id="previewImg" alt="Badge preview" hidden />
+                        </div>
+                        <a class="preview-open" id="previewOpen" href="#" target="_blank" rel="noopener" hidden>Open image in a new tab ↗</a>
                     </div>
-                </div>
-            </section>
 
-            <section class="window" id="themes">
-                <h2 class="title-bar">scrobcrd@themes:~#</h2>
-                <div class="content">
-                    <h1>Themes</h1>
-                    <p class="lead">Click a theme to try it in the builder. Every theme has a card and a list layout, and follows light or dark mode when the background is transparent.</p>
-                    <div class="gallery" id="gallery"></div>
-                </div>
-            </section>
-
-            <section class="window" id="reference">
-                <h2 class="title-bar">scrobcrd@reference:~#</h2>
-                <div class="content">
-                    <h1>Parameters</h1>
-                    <div class="table-wrap">
-                        <table class="params">
-                            <thead><tr><th>Name</th><th>Values</th><th>Default</th></tr></thead>
-                            <tbody>
-                                <tr><td><code>user</code></td><td>Username on the chosen source (required)</td><td>—</td></tr>
-                                <tr><td><code>source</code></td><td><code>lastfm</code>, <code>listenbrainz</code></td><td><code>lastfm</code></td></tr>
-                                <tr><td><code>mode</code></td><td><code>smart</code>, <code>obsession</code>, <code>top</code>, <code>recent</code>, <code>now</code>, <code>list</code>, <code>history</code></td><td><code>smart</code></td></tr>
-                                <tr><td><code>range</code></td><td><code>all</code>, <code>7day</code>, <code>1month</code>, <code>3month</code>, <code>6month</code>, <code>12month</code></td><td><code>all</code></td></tr>
-                                <tr><td><code>limit</code></td><td>1–10 rows for <code>list</code> / <code>history</code></td><td><code>5</code></td></tr>
-                                <tr><td><code>theme</code></td><td><code>default</code>, <code>violet</code>, <code>compact</code>, <code>terminal</code>, <code>retro</code>, <code>gruvbox</code> (old names <code>osx</code> and <code>xorg</code> still work)</td><td><code>default</code></td></tr>
-                                <tr><td><code>width</code></td><td>120–1000 px</td><td><code>400</code></td></tr>
-                                <tr><td><code>radius</code></td><td>0–40 px corner radius</td><td>theme</td></tr>
-                                <tr><td><code>bg</code></td><td>hex colour, or <code>none</code> / <code>transparent</code></td><td>theme</td></tr>
-                                <tr><td><code>accent</code></td><td>hex colour</td><td>theme</td></tr>
-                                <tr><td><code>cover</code></td><td><code>0</code> hides the artwork</td><td><code>1</code></td></tr>
-                                <tr><td><code>swap</code></td><td><code>1</code> puts the artist first</td><td><code>0</code></td></tr>
-                                <tr><td><code>anim</code></td><td><code>0</code> turns all animation off</td><td><code>1</code></td></tr>
-                            </tbody>
-                        </table>
+                    <div class="snippets" id="snippets" hidden>
+                        <div class="snippet-block">
+                            <div class="snippet-head">
+                                <span>Link</span>
+                                <button type="button" class="copy-btn" data-copy-target="snippetUrl">Copy</button>
+                            </div>
+                            <pre class="snippet-body" id="snippetUrl"></pre>
+                        </div>
+                        <div class="snippet-block">
+                            <div class="snippet-head">
+                                <span>Markdown</span>
+                                <button type="button" class="copy-btn" data-copy-target="snippetMd">Copy</button>
+                            </div>
+                            <pre class="snippet-body" id="snippetMd"></pre>
+                        </div>
+                        <div class="snippet-block">
+                            <div class="snippet-head">
+                                <span>HTML</span>
+                                <button type="button" class="copy-btn" data-copy-target="snippetHtml">Copy</button>
+                            </div>
+                            <pre class="snippet-body" id="snippetHtml"></pre>
+                        </div>
                     </div>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <div class="footer-row">
-                <div class="footer-links">
-                    <a href="https://github.com/VLADos-IT/scrobcrd" data-repo-link target="_blank" rel="noopener">Source</a>
-                    <a href="https://github.com/VLADos-IT/scrobcrd/issues" target="_blank" rel="noopener">Issues</a>
-                    <a href="https://www.last.fm/" target="_blank" rel="noopener">Last.fm</a>
-                    <a href="https://listenbrainz.org/" target="_blank" rel="noopener">ListenBrainz</a>
-                </div>
+                </aside>
             </div>
-            <p>scrobcrd · MIT licensed</p>
-        </footer>
+        </main>
 
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
         <script src="app.js"></script>
