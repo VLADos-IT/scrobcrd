@@ -122,7 +122,7 @@ test('every theme renders valid cards at every width', () => {
                     const svg = renderTrack({ ...track, kind }, '', p, provider);
                     assert.match(svg, /^<svg[\s>]/, `${theme} ${width} ${kind} ${bg}`);
                     assert.match(svg, /<\/svg>$/);
-                    assert.match(svg, /xlink:href="https://example.com/someone"/);
+                    assert.equal(svg.match(/xlink:href="([^"]+)"/)?.[1], "https://example.com/someone");
                 }
             }
         }
