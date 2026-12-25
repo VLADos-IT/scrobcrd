@@ -1,11 +1,12 @@
 {
 	"name": "scrobcrd",
-	"version": "1.0.0",
+	"version": "2.0.0",
 	"description": "SVG music cards for GitHub profiles and websites",
 	"main": "api/index.js",
 	"scripts": {
 		"start": "node server.js",
-		"test": "node test.js"
+		"test": "node --test",
+		"examples": "node scripts/examples.js"
 	},
 	"keywords": [
 		"music",
@@ -21,7 +22,8 @@
 		"axios": "^1.23.0",
 		"express": "^5.3.0",
 		"express-rate-limit": "^8.7.6",
-		"lru-cache": "^11.6.6"
+		"lru-cache": "^11.6.6",
+		"node-html-parser": "^9.0.23"
 	},
 	"engines": {
 		"node": "24.x"

@@ -7,16 +7,25 @@
         <meta name="description" content="Build a Last.fm / ListenBrainz now-playing badge for your GitHub profile." />
         <link rel="icon" href="favicon.svg" />
         <link rel="stylesheet" href="styles.css" />
+        <script>
+            try {
+                const saved = localStorage.getItem('scrobcrd-theme');
+                if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+            } catch {}
+        </script>
     </head>
 
     <body>
         <header class="topbar">
             <div class="topbar-inner">
                 <span class="brand-name">scrobcrd</span>
-                <a class="repo-link" href="https://github.com/VLADos-IT/scrobcrd" data-repo-link target="_blank" rel="noopener">
-                    Source on GitHub
-                    <img src="github.svg" width="14" height="14" alt="GitHub" />
-                </a>
+                <div class="topbar-actions">
+                    <button type="button" class="mode-toggle" id="modeToggle" aria-label="Switch light or dark theme" title="Switch light or dark theme"></button>
+                    <a class="repo-link" href="https://github.com/VLADos-IT/scrobcrd" data-repo-link target="_blank" rel="noopener">
+                        Source on GitHub
+                        <img src="github.svg" width="14" height="14" alt="GitHub" />
+                    </a>
+                </div>
             </div>
         </header>
 
@@ -78,10 +87,11 @@
                             <span class="field-label">Theme</span>
                             <select id="theme" name="theme">
                                 <option value="default" selected>Default</option>
+                                <option value="violet">Violet</option>
                                 <option value="compact">Compact (gradient)</option>
                                 <option value="retro">Retro</option>
-                                <option value="osx">OSX terminal</option>
-                                <option value="xorg">Xorg</option>
+                                <option value="terminal">Terminal</option>
+                                <option value="gruvbox">Gruvbox</option>
                             </select>
                         </label>
 
@@ -89,6 +99,17 @@
                             <span class="field-label">Width <output id="widthOut">400</output>px</span>
                             <input type="range" id="width" name="width" min="120" max="1000" step="10" value="400" />
                         </label>
+
+                        <div class="field-row">
+                            <label class="field">
+                                <span class="field-label">Corner radius <output id="radiusOut">auto</output></span>
+                                <input type="range" id="radius" name="radius" min="0" max="40" step="1" value="14" disabled />
+                            </label>
+                            <label class="field-toggle">
+                                <input type="checkbox" id="radiusEnabled" />
+                                <span>Override</span>
+                            </label>
+                        </div>
 
                         <div class="field-row">
                             <label class="field">
@@ -116,6 +137,12 @@
                                 <input type="checkbox" id="accentEnabled" />
                                 <span>Override</span>
                             </label>
+                        </div>
+
+                        <div class="toggles">
+                            <label class="field-toggle"><input type="checkbox" id="cover" checked /><span>Cover art</span></label>
+                            <label class="field-toggle"><input type="checkbox" id="swap" /><span>Artist first</span></label>
+                            <label class="field-toggle"><input type="checkbox" id="anim" checked /><span>Animations</span></label>
                         </div>
                     </fieldset>
                 </form>
