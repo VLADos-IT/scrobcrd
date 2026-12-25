@@ -2,10 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { renderTrack, renderTracks } = require('../lib/render');
 const { parseParams } = require('../lib/params');
-const { THEMES } = require('../lib/config');
 
 const OUT = path.join(__dirname, '..', 'assets');
-const GALLERY = path.join(__dirname, '..', 'docs', 'themes');
 const provider = { brand: 'LAST.FM', accent: '#d1170e', profileUrl: () => 'https://www.last.fm/' };
 
 function sleeve(from, to, accent) {
@@ -35,15 +33,6 @@ function themeQuery(theme, extra = {}) {
     return parseParams({ user: 'demo', theme, ...extra });
 }
 
-fs.mkdirSync(GALLERY, { recursive: true });
-for (const file of fs.readdirSync(GALLERY)) fs.unlinkSync(path.join(GALLERY, file));
-
-for (const theme of THEMES) {
-    const card = renderTrack({ ...tracks[0], kind: 'now' }, covers[0], themeQuery(theme), provider);
-    const top = renderTracks({ kind: 'top', tracks: tracks.map((t) => ({ ...t, playing: false })) }, covers, themeQuery(theme, { mode: 'list' }), provider);
-    fs.writeFileSync(path.join(GALLERY, `${theme}.svg`), card);
-    fs.writeFileSync(path.join(GALLERY, `${theme}_list.svg`), top);
-}
 
 write('scrobcrd.svg', renderTrack({ ...tracks[1], kind: 'obsession' }, covers[1], themeQuery('default'), provider));
 write('scrobcrd_smart.svg', renderTrack({ ...tracks[0], kind: 'now' }, covers[0], themeQuery('violet'), provider));

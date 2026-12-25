@@ -150,8 +150,6 @@ test('svg output escapes hostile text and links', () => {
 });
 
 test('options change the output', () => {
-    const base = renderTrack({ ...track, kind: 'now' }, '', params(), provider);
-    assert.ok(base.includes('class="live"'));
     assert.ok(!renderTrack({ ...track, kind: 'now' }, '', params({ anim: '0' }), provider).includes('@keyframes'));
     assert.ok(renderTrack({ ...track, kind: 'now' }, '', params({ radius: '0' }), provider).includes('rx="0"'));
     const swapped = renderTrack({ ...track, kind: 'top' }, '', params({ swap: '1' }), provider);
@@ -159,14 +157,26 @@ test('options change the output', () => {
     assert.ok(renderTrack({ ...track, kind: 'top' }, '', params({ accent: '00ff88' }), provider).includes('#00ff88'));
 });
 
-test('long titles scroll when animated and truncate otherwise', () => {
+test('long titles are cut with an ellipsis and never scroll', () => {
     const long = { ...track, title: 'An extremely long title that will never fit inside a small card' };
-    const moving = renderTrack(long, '', params({ width: '260' }), provider);
-    assert.match(moving, /class="mv"/);
-    assert.match(moving, /…/);
-    const still = renderTrack(long, '', params({ width: '260', anim: '0' }), provider);
-    assert.ok(!still.includes('class="mv"'));
-    assert.match(still, /…/);
+    for (const anim of ['1', '0']) {
+        const svg = renderTrack(long, '', params({ width: '260', anim }), provider);
+        assert.match(svg, /…/);
+        assert.ok(!svg.includes('mask='));
+        assert.ok(!/@keyframes m\d/.test(svg));
+    }
+});
+
+test('decorations move for every card, not only while playing', () => {
+    for (const kind of ['now', 'recent', 'top', 'obsession']) {
+        const svg = renderTrack({ ...track, kind }, '', params(), provider);
+        assert.match(svg, /<svg[^>]* class="live"/);
+        assert.ok(svg.includes('@keyframes sweep') && svg.includes('.live .sweep{animation'));
+        assert.ok(!svg.includes('opacity=".5"'));
+    }
+    assert.ok(!renderTrack({ ...track, kind: 'top' }, '', params({ anim: '0' }), provider).includes('class="live"'));
+    assert.ok(!renderTrack({ ...track, kind: 'top' }, '', params(), provider).includes('class="ping'));
+    assert.ok(renderTrack({ ...track, kind: 'now' }, '', params(), provider).includes('class="ping'));
 });
 
 test('error card is a valid small svg', () => {

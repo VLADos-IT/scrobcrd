@@ -66,7 +66,7 @@ The old theme names `osx` and `xorg` still work and map to `terminal` and `gruvb
 
 With `bg=none` the `default` theme becomes transparent and follows the viewer's light or dark mode. `violet`, `retro` and `gruvbox` switch between their own light and dark palettes the same way.
 
-Long titles scroll instead of being cut off, the equalizer and cover ring only move while a track is actually playing, and everything stays still for visitors who prefer reduced motion.
+Long titles are cut with an ellipsis. The wave and equalizer keep moving on every card, the cover ring appears only while a track is actually playing, and `anim=0` or a reduced-motion setting stops all of it.
 
 ### Example
 
@@ -137,7 +137,7 @@ npm start
 node scripts/examples.js
 ```
 
-`scripts/examples.js` re-renders the images in `assets/` and the gallery in `docs/themes/` from sample data. When running locally the configurator in `docs/` talks to the server on the same origin.
+`scripts/examples.js` re-renders the images in `assets/` from sample data.
 
 ## Features
 
